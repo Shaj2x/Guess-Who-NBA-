@@ -7,7 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400..800&family=Sofia+Sans+Extra+Condensed:wght@600..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
 <style>
 /* =====================================================================
    COURTSIDE BROADCAST — the game as a TV graphics package over the arena.
@@ -36,8 +36,8 @@
   --scrim: rgba(4,10,32,.72);
 
   /* Type: one superfamily, two widths */
-  --font-call: "Sofia Sans Extra Condensed", "Arial Narrow", system-ui, sans-serif;
-  --font-ui: "Sofia Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-call: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --font-ui: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --text-xs: .75rem;
   --text-sm: .875rem;
   --text-base: 1rem;
@@ -484,6 +484,34 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 /* New game: the cards are dealt onto the floor */
 .board.deal .card { animation: deal 420ms var(--ease) both; animation-delay: calc(var(--i, 0) * 28ms); }
 @keyframes deal { from { opacity: 0; transform: translateY(18px) scale(.94); } }
+
+/* ---------- Type widths: Archivo's width axis does the work ---------- */
+/* Wide and heavy for the show's titles and big calls, like a network sports package */
+.wordmark span, .playbtn, .ts-inner, .handoff-box .big, .dialog h2, .turnbar .tb-name, .board-head h2, .lower-sec h3, .qmenu .hd b, .opp-top .t, .tag-slab, .verdict, .tag { font-stretch: 125%; letter-spacing: -.005em; }
+/* Condensed where long names and questions have to fit */
+.lq, .cap .nm, .side .nm, .tk-track span { font-stretch: 75%; letter-spacing: 0; }
+.box .n, .cap .no, .clock .q, .tile, .plate .big, .wt b, .mine i, .av, .opp-top .c b, .back .o { font-stretch: 100%; letter-spacing: -.02em; }
+.launcher .wordmark span { font-size: clamp(2.75rem, 12.5vw, 4.5rem); line-height: .9; letter-spacing: -.02em; }
+.launcher .wordmark span em { font-size: .36em; letter-spacing: .02em; }
+.wordmark span { font-size: var(--text-lg); }
+.playbtn { font-size: var(--text-xl); font-weight: 900; }
+.playbtn .sub { font-stretch: 100%; font-weight: 600; letter-spacing: .06em; }
+.turnbar .tb-name { font-size: var(--text-xl); }
+.board-head h2, .dialog h2 { font-size: var(--text-xl); }
+.lower-sec h3 { font-size: var(--text-lg); }
+.handoff-box .big { font-size: clamp(2.5rem, 11vw, 4.5rem); }
+.ts-inner { font-size: clamp(2.25rem, 9vw, 5.5rem); }
+.btn, .textbtn, .seg button, .chip, .qbtn span { letter-spacing: 0; }
+.cap .nm { font-stretch: 62%; font-weight: 900; font-size: clamp(.875rem, 9cqw, 1.125rem); line-height: 1; white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; align-self: center; hyphens: auto; overflow-wrap: break-word; }
+/* Small cards: the name takes the whole bar, the number drops beside the position */
+@container (max-width: 170px) {
+  .cap { row-gap: 2px; padding-left: var(--s-2); }
+  .cap .nm { grid-column: 1 / -1; min-height: 2em; }
+  .cap .mt { grid-row: 2; }
+  .cap .no { grid-row: 2; grid-column: 2; font-size: var(--text-base); }
+}
+body { letter-spacing: .005em; }
+@media (max-width: 480px) { .wordmark span { font-size: var(--text-base); } }
 
 @media (prefers-reduced-motion: reduce) {
   .wall-row, .tk-track { animation: none !important; }

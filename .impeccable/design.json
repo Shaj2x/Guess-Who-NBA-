@@ -113,7 +113,7 @@
    "refersTo": "button-primary",
    "description": "The one primary action: Ask, then End turn.",
    "html": "<button class=\"ds-btn-primary\">Ask</button>",
-   "css": ".ds-btn-primary{background:#ffc928;color:#0a1a4a;border:1.5px solid #ffc928;border-radius:4px;min-height:44px;padding:0 24px;font:700 14px 'Sofia Sans',system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;transition:background .12s,transform .12s}.ds-btn-primary:hover{background:#ffd65a}.ds-btn-primary:active{transform:scale(.98)}.ds-btn-primary:focus-visible{outline:2px solid #ffc928;outline-offset:2px}"
+   "css": ".ds-btn-primary{background:#ffc928;color:#0a1a4a;border:1.5px solid #ffc928;border-radius:4px;min-height:44px;padding:0 24px;font:700 14px 'Archivo',system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;transition:background .12s,transform .12s}.ds-btn-primary:hover{background:#ffd65a}.ds-btn-primary:active{transform:scale(.98)}.ds-btn-primary:focus-visible{outline:2px solid #ffc928;outline-offset:2px}"
   },
   {
    "name": "Secondary Button",
@@ -121,7 +121,7 @@
    "refersTo": "button-secondary",
    "description": "Guess, New game, Change mode.",
    "html": "<button class=\"ds-btn-secondary\">Guess</button>",
-   "css": ".ds-btn-secondary{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.14);border-radius:4px;min-height:44px;padding:0 24px;font:700 14px 'Sofia Sans',system-ui,sans-serif;cursor:pointer;transition:background .12s,border-color .12s}.ds-btn-secondary:hover{border-color:#ccd6f5;background:rgba(255,255,255,.06)}.ds-btn-secondary:focus-visible{outline:2px solid #ffc928;outline-offset:2px}"
+   "css": ".ds-btn-secondary{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.14);border-radius:4px;min-height:44px;padding:0 24px;font:700 14px 'Archivo',system-ui,sans-serif;cursor:pointer;transition:background .12s,border-color .12s}.ds-btn-secondary:hover{border-color:#ccd6f5;background:rgba(255,255,255,.06)}.ds-btn-secondary:focus-visible{outline:2px solid #ffc928;outline-offset:2px}"
   },
   {
    "name": "Question Chip",
@@ -129,7 +129,7 @@
    "refersTo": "chip",
    "description": "One of 16 yes/no questions in the menu.",
    "html": "<button class=\"ds-chip\">NBA champion</button> <button class=\"ds-chip ds-chip-sel\">Guard</button>",
-   "css": ".ds-chip{background:#061136;color:#fff;border:1.5px solid rgba(255,255,255,.14);border-radius:4px;min-height:44px;padding:0 12px;font:700 14px 'Sofia Sans',system-ui,sans-serif;cursor:pointer}.ds-chip:hover{border-color:#ffc928}.ds-chip-sel{background:#ffc928;border-color:#ffc928;color:#0a1a4a}"
+   "css": ".ds-chip{background:#061136;color:#fff;border:1.5px solid rgba(255,255,255,.14);border-radius:4px;min-height:44px;padding:0 12px;font:700 14px 'Archivo',system-ui,sans-serif;cursor:pointer}.ds-chip:hover{border-color:#ffc928}.ds-chip-sel{background:#ffc928;border-color:#ffc928;color:#0a1a4a}"
   },
   {
    "name": "Score Box",
@@ -137,7 +137,7 @@
    "refersTo": "score-box",
    "description": "Players left for one side in the score bug.",
    "html": "<div class=\"ds-box\"><span class=\"ds-n\">15</span><span class=\"ds-u\">left</span></div>",
-   "css": ".ds-box{display:inline-grid;place-items:center;min-width:64px;padding:4px 12px;background:#fff;color:#0a1a4a;border-radius:4px}.ds-n{font:900 36px/0.9 'Sofia Sans Extra Condensed',sans-serif;font-variant-numeric:tabular-nums}.ds-u{font:800 11px 'Sofia Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#4a5683}"
+   "css": ".ds-box{display:inline-grid;place-items:center;min-width:64px;padding:4px 12px;background:#fff;color:#0a1a4a;border-radius:4px}.ds-n{font:900 36px/0.9 'Archivo',sans-serif;font-variant-numeric:tabular-nums}.ds-u{font:800 11px 'Archivo',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#4a5683}"
   },
   {
    "name": "Live Call",
@@ -145,7 +145,7 @@
    "refersTo": "live-call",
    "description": "Lower-third that types the question and stamps the answer.",
    "html": "<div class=\"ds-lower\"><span class=\"ds-tag\">CPU asks</span><p class=\"ds-q\">Is your player a guard?</p><span class=\"ds-yes\">YES</span></div>",
-   "css": ".ds-lower{position:relative;display:grid;gap:8px;padding:16px 42px 16px 24px;background:#12286a;color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%)}.ds-lower:before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:#ffc928}.ds-tag{justify-self:start;padding:3px 22px 3px 12px;background:#ffc928;color:#0a1a4a;font:800 18px/1.1 'Sofia Sans Extra Condensed',sans-serif;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}.ds-q{margin:0;font:800 40px/.95 'Sofia Sans Extra Condensed',sans-serif;text-transform:uppercase}.ds-yes{justify-self:start;padding:5px 12px 4px;background:#2fd17c;color:#06240f;font:900 24px/1 'Sofia Sans Extra Condensed',sans-serif;border-radius:3px}"
+   "css": ".ds-lower{position:relative;display:grid;gap:8px;padding:16px 42px 16px 24px;background:#12286a;color:#fff;clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,0 100%)}.ds-lower:before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:#ffc928}.ds-tag{justify-self:start;padding:3px 22px 3px 12px;background:#ffc928;color:#0a1a4a;font:800 18px/1.1 'Archivo',sans-serif;text-transform:uppercase;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}.ds-q{margin:0;font:800 40px/.95 'Archivo',sans-serif;text-transform:uppercase}.ds-yes{justify-self:start;padding:5px 12px 4px;background:#2fd17c;color:#06240f;font:900 24px/1 'Archivo',sans-serif;border-radius:3px}"
   },
   {
    "name": "Player Card",
@@ -153,7 +153,7 @@
    "refersTo": "",
    "description": "Team-colour plate, headshot, white name bar with jersey number.",
    "html": "<div class=\"ds-card\"><div class=\"ds-plate\"></div><div class=\"ds-cap\"><b>Stephen Curry</b><span>30</span><small>Guard \u00b7 6'2\"</small></div></div>",
-   "css": ".ds-card{width:160px;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px rgba(2,6,24,.45);transition:transform .12s}.ds-card:hover{transform:translateY(-3px)}.ds-plate{height:150px;background:#1d428a}.ds-cap{display:grid;grid-template-columns:1fr auto;padding:7px 8px 8px 12px;background:#fff;color:#0a1a4a;border-top:3px solid #1d428a}.ds-cap b{font:800 17px/1 'Sofia Sans Extra Condensed',sans-serif;text-transform:uppercase}.ds-cap span{grid-row:1/span 2;grid-column:2;font:900 26px/1 'Sofia Sans Extra Condensed',sans-serif}.ds-cap small{font:600 11px 'Sofia Sans',sans-serif;color:#4a5683}"
+   "css": ".ds-card{width:160px;border-radius:6px;overflow:hidden;box-shadow:0 6px 18px rgba(2,6,24,.45);transition:transform .12s}.ds-card:hover{transform:translateY(-3px)}.ds-plate{height:150px;background:#1d428a}.ds-cap{display:grid;grid-template-columns:1fr auto;padding:7px 8px 8px 12px;background:#fff;color:#0a1a4a;border-top:3px solid #1d428a}.ds-cap b{font:800 17px/1 'Archivo',sans-serif;text-transform:uppercase}.ds-cap span{grid-row:1/span 2;grid-column:2;font:900 26px/1 'Archivo',sans-serif}.ds-cap small{font:600 11px 'Archivo',sans-serif;color:#4a5683}"
   }
  ],
  "narrative": {

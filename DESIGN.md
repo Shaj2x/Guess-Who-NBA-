@@ -15,29 +15,29 @@ colors:
   answer-no: "#e0303c"
 typography:
   call:
-    fontFamily: "Sofia Sans Extra Condensed, Arial Narrow, system-ui, sans-serif"
+    fontFamily: "Archivo, Arial Narrow, system-ui, sans-serif"
     fontSize: "3.25rem"
     fontWeight: 800
     lineHeight: 0.95
     letterSpacing: "0.005em"
   headline:
-    fontFamily: "Sofia Sans Extra Condensed, Arial Narrow, system-ui, sans-serif"
+    fontFamily: "Archivo, Arial Narrow, system-ui, sans-serif"
     fontSize: "2.25rem"
     fontWeight: 900
     lineHeight: 0.95
   score:
-    fontFamily: "Sofia Sans Extra Condensed, Arial Narrow, system-ui, sans-serif"
+    fontFamily: "Archivo, Arial Narrow, system-ui, sans-serif"
     fontSize: "2.25rem"
     fontWeight: 900
     lineHeight: 0.9
     fontFeature: "tnum"
   body:
-    fontFamily: "Sofia Sans, system-ui, sans-serif"
+    fontFamily: "Archivo, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.45
   label:
-    fontFamily: "Sofia Sans, system-ui, sans-serif"
+    fontFamily: "Archivo, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 700
     letterSpacing: "0.08em"
@@ -128,8 +128,10 @@ Colour is spent where it carries meaning. Team colours live only on the player c
 
 ## Typography
 
-**Calls and numbers:** Sofia Sans Extra Condensed, 800–900, uppercase.
-**Interface:** Sofia Sans, 400–700.
+One family, Archivo (variable, width 62–125%, weight 400–900). The width axis sets the voice:
+- **Wide (125%), 900, uppercase:** the wordmark, mode buttons, turn banner, turn splash, hand-off name, section and dialog titles, speaker tags and YES/NO stamps. It reads like a network sports package.
+- **Condensed (75%), 800, uppercase:** the live question and score-bug names, where long text has to fit. Card names go to 62% and may wrap to two lines.
+- **Normal (100%):** numbers and all interface text, 400–700.
 
 ### Hierarchy
 - **Call** (800, up to 3.25rem, 0.95): the live question in the lower-third.
@@ -197,5 +199,5 @@ Monochrome raised-navy tiles with jersey numbers; ruled-out tiles become outline
 ### Don't:
 - Don't add glows, gradient fills on panels or buttons, or glass.
 - Don't put text under 11px, even in labels.
-- Don't use a second display face; the call, score and headline voices are all Sofia Sans Extra Condensed.
+- Don't use a second typeface; every voice is Archivo at a different width.
 - Don't add eyebrow labels above headings.
