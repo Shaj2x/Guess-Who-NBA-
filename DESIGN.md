@@ -128,10 +128,10 @@ Colour is spent where it carries meaning. Team colours live only on the player c
 
 ## Typography
 
-One family, Archivo (variable, width 62–125%, weight 400–900). The width axis sets the voice:
-- **Wide (125%), 900, uppercase:** the wordmark, mode buttons, turn banner, turn splash, hand-off name, section and dialog titles, speaker tags and YES/NO stamps. It reads like a network sports package.
-- **Condensed (75%), 800, uppercase:** the live question and score-bug names, where long text has to fit. Card names go to 62% and may wrap to two lines.
-- **Normal (100%):** numbers and all interface text, 400–700.
+One family, Archivo (variable, width 62–125%, weight 400–900), at two widths so every call reads as one voice:
+- **Display (112.5%), 800, uppercase:** the wordmark (900), mode buttons, turn banner, live question, score-bug names, section and dialog titles, tags, stamps and the ticker.
+- **Normal (100%):** numbers (800) and all interface text (400–700).
+- **Card names** are the one exception: 87.5% on large cards and 75% on small ones, wrapping to two lines. Every name bar is sized for two lines so the photos line up across a row.
 
 ### Hierarchy
 - **Call** (800, up to 3.25rem, 0.95): the live question in the lower-third.

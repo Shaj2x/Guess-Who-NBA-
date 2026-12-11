@@ -485,32 +485,35 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .board.deal .card { animation: deal 420ms var(--ease) both; animation-delay: calc(var(--i, 0) * 28ms); }
 @keyframes deal { from { opacity: 0; transform: translateY(18px) scale(.94); } }
 
-/* ---------- Type widths: Archivo's width axis does the work ---------- */
-/* Wide and heavy for the show's titles and big calls, like a network sports package */
-.wordmark span, .playbtn, .ts-inner, .handoff-box .big, .dialog h2, .turnbar .tb-name, .board-head h2, .lower-sec h3, .qmenu .hd b, .opp-top .t, .tag-slab, .verdict, .tag { font-stretch: 125%; letter-spacing: -.005em; }
-/* Condensed where long names and questions have to fit */
-.lq, .cap .nm, .side .nm, .tk-track span { font-stretch: 75%; letter-spacing: 0; }
-.box .n, .cap .no, .clock .q, .tile, .plate .big, .wt b, .mine i, .av, .opp-top .c b, .back .o { font-stretch: 100%; letter-spacing: -.02em; }
-.launcher .wordmark span { font-size: clamp(2.75rem, 12.5vw, 4.5rem); line-height: .9; letter-spacing: -.02em; }
-.launcher .wordmark span em { font-size: .36em; letter-spacing: .02em; }
+/* ---------- Type widths: one display width everywhere, so every call reads as one voice ---------- */
+.wordmark span, .playbtn, .ts-inner, .handoff-box .big, .dialog h2, .turnbar .tb-name, .board-head h2, .lower-sec h3, .qmenu .hd b, .opp-top .t, .tag-slab, .verdict, .tag, .lq, .side .nm, .tk-track span { font-stretch: 112.5%; font-weight: 800; letter-spacing: .01em; }
+.box .n, .cap .no, .clock .q, .tile, .plate .big, .wt b, .mine i, .av, .opp-top .c b, .back .o { font-stretch: 100%; font-weight: 800; letter-spacing: 0; }
+.launcher .wordmark span { font-size: clamp(2.75rem, 12vw, 4.25rem); line-height: .92; font-weight: 900; letter-spacing: -.01em; }
+.launcher .wordmark span em { font-size: .34em; font-weight: 800; letter-spacing: .03em; }
 .wordmark span { font-size: var(--text-lg); }
-.playbtn { font-size: var(--text-xl); font-weight: 900; }
+.playbtn { font-size: var(--text-xl); }
 .playbtn .sub { font-stretch: 100%; font-weight: 600; letter-spacing: .06em; }
 .turnbar .tb-name { font-size: var(--text-xl); }
 .board-head h2, .dialog h2 { font-size: var(--text-xl); }
-.lower-sec h3 { font-size: var(--text-lg); }
-.handoff-box .big { font-size: clamp(2.5rem, 11vw, 4.5rem); }
-.ts-inner { font-size: clamp(2.25rem, 9vw, 5.5rem); }
+.lower-sec h3, .qmenu .hd b, .opp-top .t { font-size: var(--text-lg); }
+.lq { font-size: clamp(1.375rem, 2.4vw, 2rem); line-height: 1.05; }
+.side .nm { font-size: var(--text-lg); }
+.tk-track span { font-size: var(--text-sm); letter-spacing: .06em; }
+.handoff-box .big { font-size: clamp(2.5rem, 10vw, 4.25rem); line-height: .95; }
+.ts-inner { font-size: clamp(2.25rem, 8.5vw, 5rem); }
 .btn, .textbtn, .seg button, .chip, .qbtn span { letter-spacing: 0; }
-.cap .nm { font-stretch: 62%; font-weight: 900; font-size: clamp(.875rem, 9cqw, 1.125rem); line-height: 1; white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; align-self: center; hyphens: auto; overflow-wrap: break-word; }
+.cap .nm { font-stretch: 87.5%; font-weight: 800; letter-spacing: 0; font-size: clamp(.8125rem, 8cqw, 1rem); line-height: 1.05; line-height: 1; white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; align-self: center; hyphens: auto; overflow-wrap: break-word; }
 /* Small cards: the name takes the whole bar, the number drops beside the position */
-@container (max-width: 170px) {
+@container (max-width: 190px) {
   .cap { row-gap: 2px; padding-left: var(--s-2); }
-  .cap .nm { grid-column: 1 / -1; min-height: 2em; }
+  .cap .nm { grid-column: 1 / -1; min-height: 2.1em; font-stretch: 75%; font-size: 12px; }
   .cap .mt { grid-row: 2; }
   .cap .no { grid-row: 2; grid-column: 2; font-size: var(--text-base); }
 }
-body { letter-spacing: .005em; }
+@container (min-width: 150px) and (max-width: 190px) { .cap .nm { font-size: 14px; } }
+@container (max-width: 112px) { .cap .nm { font-size: 11px; } }
+/* Big cards: every name bar is tall enough for a two-line name, so photos line up across a row */
+@container (min-width: 191px) { .cap { min-height: 74px; align-content: center; } }
 @media (max-width: 480px) { .wordmark span { font-size: var(--text-base); } }
 
 @media (prefers-reduced-motion: reduce) {
