@@ -516,6 +516,33 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 @container (min-width: 191px) { .cap { min-height: 74px; align-content: center; } }
 @media (max-width: 480px) { .wordmark span { font-size: var(--text-base); } }
 
+/* ---------- Simple mode: one job per screen ---------- */
+.stripe, .clock { display: none; }
+.bug { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.side .w { display: none; }
+.haswins .side .w { display: block; }
+#lower.idle { display: none; }
+.side { grid-template-columns: 4px auto auto; justify-content: start; }
+.side.right { grid-template-columns: auto auto 4px; justify-content: end; }
+.opp-top { justify-content: flex-start; }
+.opp-top .c { display: none; }
+.opp-toggle { margin-left: auto; }
+.lower { background: var(--panel); }
+body::before { opacity: .045; }
+/* The CPU board folds into one row; the score already shows how many it has left */
+.broadcast { grid-template-columns: minmax(0,1fr); gap: var(--s-2); }
+.opp { padding: var(--s-2) var(--s-4); gap: var(--s-2); background: transparent; box-shadow: inset 0 0 0 1px var(--rule); }
+.opp-top .t { font-size: var(--text-base); }
+.opp-toggle { display: inline-flex; }
+.opp:not(.open) .opp-grid { display: none; }
+.opp-grid { grid-template-columns: repeat(12, minmax(0,1fr)); padding-bottom: var(--s-2); }
+@media (max-width: 420px) { .opp-grid { grid-template-columns: repeat(8, minmax(0,1fr)); } }
+/* Picking: just the instruction and the cards */
+#app.picking .bug, #app.picking #lower, #app.picking #oppWrap, #app.picking .tools, #app.picking .board-head .sub, #app.picking .lower-sec { display: none; }
+#app.picking .turnbar { padding-block: var(--s-4); }
+.turnbar.lock { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.turnbar.lock .tb-name { color: var(--on-accent); }
+
 @media (prefers-reduced-motion: reduce) {
   .wall-row, .tk-track { animation: none !important; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -571,7 +598,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   <section aria-label="Your board">
     <div class="board-head">
       <div style="min-width:0">
-        <h2 id="boardTitle">Your 24 players</h2>
+        <h2 id="boardTitle">Your board</h2>
         <div class="sub"><span class="num"><b id="leftCount">24</b> left</span><span class="mine" id="secret"></span></div>
       </div>
       <div class="tools">
@@ -1119,7 +1146,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
       el.setAttribute('aria-pressed', String(o));
       el.setAttribute('aria-label', `${byId[id].name}${o ? ', flipped down' : ''}`);
     }
-    $('boardTitle').textContent = `${poss(v.name)} 24 players`;
+    $('boardTitle').textContent = v.name === 'You' ? 'Your board' : `${poss(v.name)} board`;
     renderLeft();
     // The secret sits face down; only the Show button reveals it, and it hides again after 4 seconds.
     const sp = v.secret ? byId[v.secret] : null, label = v.name === 'You' ? 'Your player' : `${v.name}'s player`;
@@ -1153,18 +1180,20 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
     const c = cur();
     if (G.phase === 'over') return { name: 'Final', hint: 'Start a new game from the top', cls: 'over' };
     if (G.phase === 'pick' || G.phase === 'tipoff') {
-      const status = G.players.map(p => p.cpu ? `${p.name} \u2713 locked in` : p.remote ? `${p.name} locks in on their phone` : p.secret ? `${p.name} \u2713 locked in` : `${p.name} picking\u2026`).join(' \u00b7 ');
-      return { name: 'Lock in', hint: status, cls: 'lock' };
+      const nm = c.name === 'You' ? 'Pick your player' : `${c.name}, pick your player`;
+      return { name: nm, hint: 'Tap any card, then press Lock in. Nobody else sees it.', cls: 'lock' };
     }
     if (G.phase === 'handoff') return { name: `${c.name} next`, hint: 'Pass the device', cls: 'lock' };
     if (G.phase === 'their') return { name: 'Their turn', hint: 'Answer out loud, then tap Their turn is done', cls: 'theirs', key: 'their' };
     if (c.cpu) return { name: 'CPU\u2019s turn', hint: 'Watch its board and question', cls: 'theirs', key: 'cpu', spin: true };
     const nm = c.name === 'You' ? 'Your turn' : `${c.name}\u2019s turn`;
-    const hint = G.guessing ? 'Pick your guess. A miss costs your turn.' : G.phase === 'flip' ? (isTalk() ? 'Ask out loud, flip, then End turn' : 'Flip down who doesn\u2019t fit, then End turn') : 'Ask a question or guess';
+    const hint = G.guessing ? 'Pick your guess. A miss costs your turn.' : G.phase === 'flip' ? (isTalk() ? 'Ask out loud, flip, then End turn' : $('autoFlip').checked ? 'Cards that don\u2019t fit are flipped. Press End turn' : 'Tap the cards that don\u2019t fit, then press End turn') : 'Choose a question below and press Ask';
     return { name: nm, hint, cls: '', key: 'p' + G.cur };
   }
   function renderTurn() {
     const t = turnState();
+    $('app').classList.toggle('picking', G.phase === 'pick' || G.phase === 'tipoff');
+    $('stage').classList.toggle('haswins', G.players.some((p, i) => wins[winKey(i)]));
     $('turnBar').className = 'turnbar' + (t.cls ? ' ' + t.cls : '');
     $('tbName').innerHTML = (t.spin ? spinner : '') + esc(t.name);
     $('tbHint').textContent = t.hint;
@@ -1280,6 +1309,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 
   // ---------- Live panel ----------
   function setLive(asker, text, ans, sub) {
+    // The live call only shows a real question and answer; instructions live in the turn banner.
+    $('lower').classList.toggle('idle', ans == null && !/asks|guess|thinking/i.test(asker || '') && !/guess/i.test(sub || ''));
     $('jAsker').innerHTML = asker;
     const t = $('jText'); t.textContent = text; t.classList.remove('typing');
     $('jStamp').innerHTML = ans == null ? '' : verdict(ans);
@@ -1288,7 +1319,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   const verdict = a => `<span class="verdict ${a ? 'y' : 'n'}">${icon(a ? 'check' : 'x', 'icon icon-sm')}${a ? 'YES' : 'NO'}</span>`;
   async function typeLive(asker, text, token, speed) {
     $('jAsker').innerHTML = asker; $('jStamp').innerHTML = ''; $('jSub').textContent = '';
-    const L = $('lower'); L.classList.remove('wipe'); void L.offsetWidth; L.classList.add('wipe');
+    const L = $('lower'); L.classList.remove('idle'); L.classList.remove('wipe'); void L.offsetWidth; L.classList.add('wipe');
     const t = $('jText'); t.classList.add('typing'); t.textContent = '';
     if (RM) { t.textContent = text; t.classList.remove('typing'); return; }
     for (let i = 1; i <= text.length; i++) {
@@ -1537,7 +1568,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
       $('oppLeft').textContent = PLAYERS.length - me.out.size; renderScore();
       await sleep(1100); if (token !== G.token) return;
       G.cur = 0; G.phase = 'ask';
-      setLive('<b>You</b> are up', 'Ask a question, or guess if you\'re sure', null, `The CPU missed and is down to ${PLAYERS.length - me.out.size}`);
+      $('jSub').textContent = `The CPU missed and flipped ${byId[g].name} down. Your turn.`;
       renderAll();
       return;
     }
@@ -1574,7 +1605,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
     await sleep(850); if (token !== G.token) return;
 
     G.cur = 0; G.phase = 'ask';
-    setLive('<b>You</b> are up', 'Ask a question, or guess if you\'re sure', null, `The CPU is down to ${left}`);
+    // Leave the CPU's question and answer up while you take your turn.
     renderAll();
   }
 
@@ -1740,7 +1771,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
     else if (!$('result').hidden) $('result').hidden = true;
     else if (G && G.guessing) toggleGuess();
   });
-  $('autoFlip').checked = store.get('wtb-autoflip', false);
+  $('autoFlip').checked = store.get('wtb-autoflip', true);
   $('autoFlip').addEventListener('change', e => store.set('wtb-autoflip', e.target.checked));
 
   (() => {
