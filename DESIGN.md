@@ -149,6 +149,13 @@ The board is the work surface and fills the width below the broadcast block. Des
 
 Depth comes from navy steps (deep, ground, panel, raised) and one soft offset shadow, `0 6px 18px rgba(2,6,24,.45)`, on floating graphics: the score bug, cards, dock, menus and dialogs. One floor-light radial falloff sits behind the page top, like arena lighting on the court.
 
+### Atmosphere
+- **Court floor:** faint full-court lines (7% white) fixed under the page.
+- **Hatching:** fine 60° diagonal lines (4–5% white) texture the question clock and fade in at the right end of the live call. They are print texture, not a gradient fill.
+- **Home wall:** rows of the 24 player cards roll slowly behind the launcher, tilted 8° under a navy scrim. The launcher sits on a navy-deep panel, and a ticker crawls along the bottom over a yellow rule. Under reduced motion the wall and ticker stand still.
+- **Team stripe:** a 4px bar under the header made of all 24 team colours, like a network colour bar.
+- **Deal:** a new game deals the cards in with a 28ms stagger.
+
 ### Named Rules
 **The No Glow Rule.** Shadows always have an offset and blur; no zero-offset coloured halos, no neon edges.
 
@@ -168,7 +175,7 @@ Broadcast graphics are sharp: radii 3–8px only. The signature edge is a 12° s
 Question chips in the menu: navy-deep with an outline, 44px tall, yellow fill when selected. Once asked, a chip shows a YES or NO tag and is disabled.
 
 ### Cards / Containers
-**Player card:** a team-colour plate with the NBA.com headshot standing on it, and a white name bar with a 3px team-colour top edge, the uppercase name, position and height, and the jersey number. Flipped cards turn to a navy back marked "Out". Hover lifts the card 3px; press scales to 0.98.
+**Player card:** a team-colour plate with the NBA.com headshot standing on it, and a white name bar with a 3px team-colour top edge, the uppercase name, position and height, and the jersey number. Flipped cards turn to a navy back marked "Out". Hover lifts the card 6px, deepens its shadow and pushes the headshot in 5%; press scales to 0.98. A soft top sheen sits on the plate.
 
 ### Score bug
 Navy-deep strip: each side shows the name, wins and a white score box reading "N LEFT". The active side gets a 4px yellow bar. The centre is the yellow question clock ("Q3") over the turn label.
@@ -182,13 +189,13 @@ Monochrome raised-navy tiles with jersey numbers; ruled-out tiles become outline
 ## Do's and Don'ts
 
 ### Do:
-- Do keep team colour on the cards and nowhere else.
+- Do keep team colour on the cards, the home wall and the team stripe, and nowhere else.
 - Do show one yellow primary action at a time.
 - Do label every count with what it counts ("24 LEFT").
 - Do keep the rules one tap away, and say "a miss costs your turn" whenever a guess is being picked.
 
 ### Don't:
-- Don't add glows, gradients on surfaces, or glass.
+- Don't add glows, gradient fills on panels or buttons, or glass.
 - Don't put text under 11px, even in labels.
 - Don't use a second display face; the call, score and headline voices are all Sofia Sans Extra Condensed.
 - Don't add eyebrow labels above headings.

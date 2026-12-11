@@ -70,7 +70,7 @@
 
 /* ---------- Base ---------- */
 * { box-sizing: border-box; }
-html { background: var(--ground); caret-color: var(--accent); scrollbar-color: var(--panel-2) var(--ground-deep); }
+html { background: radial-gradient(120% 70% at 50% 0%, #15307a 0%, var(--ground) 55%, var(--ground-deep) 100%) fixed, var(--ground); caret-color: var(--accent); scrollbar-color: var(--panel-2) var(--ground-deep); }
 body {
   margin: 0; min-height: 100%;
   color: var(--ink);
@@ -79,8 +79,8 @@ body {
   padding-left: max(var(--s-4), env(safe-area-inset-left, 0px));
   padding-right: max(var(--s-4), env(safe-area-inset-right, 0px));
   padding-block: 0 calc(var(--dock-h) + var(--s-6) + env(safe-area-inset-bottom, 0px));
-  /* the one floor light: arena lighting falling on the court behind the board */
-  background: radial-gradient(120% 70% at 50% 0%, #15307a 0%, var(--ground) 55%, var(--ground-deep) 100%) fixed, var(--ground);
+  /* the one floor light lives on html: arena lighting falling on the court behind the board */
+  background: transparent;
 }
 [hidden] { display: none !important; }
 button, input { font: inherit; color: inherit; }
@@ -431,7 +431,62 @@ details.facts[open] summary .icon { transform: rotate(45deg); }
   .clock .turn { white-space: normal; font-size: 11px; line-height: 1.1; }
 }
 
+/* ---------- Atmosphere: the arena around the graphics ---------- */
+/* Court floor: faint full-court lines under everything */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .07;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 940 500' fill='none' stroke='%23fff' stroke-width='3'%3E%3Crect x='10' y='10' width='920' height='480'/%3E%3Cpath d='M470 10v480'/%3E%3Ccircle cx='470' cy='250' r='60'/%3E%3Ccircle cx='470' cy='250' r='20'/%3E%3Crect x='10' y='170' width='190' height='160'/%3E%3Ccircle cx='200' cy='250' r='60'/%3E%3Cpath d='M10 30h140a220 220 0 0 1 0 440H10'/%3E%3Cpath d='M57 210a40 40 0 0 1 0 80'/%3E%3Crect x='740' y='170' width='190' height='160'/%3E%3Ccircle cx='740' cy='250' r='60'/%3E%3Cpath d='M930 30H790a220 220 0 0 0 0 440h140'/%3E%3Cpath d='M883 210a40 40 0 0 0 0 80'/%3E%3C/svg%3E") 50% 62% / min(1500px, 160vw) auto no-repeat; }
+@media (max-width: 860px) { body::before { background-size: 260vw auto; background-position: 50% 70%; } }
+
+/* Wordmark: the show's name as a graphic — a yellow slab, then the payoff */
+.wordmark span em { font-style: normal; display: inline-block; padding: 2px calc(var(--s-2) + 8px) 1px var(--s-2); margin-right: 2px; background: var(--accent); color: var(--on-accent); clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.launcher .wordmark { flex-direction: column; gap: var(--s-3); }
+.launcher .wordmark span { display: grid; justify-items: center; gap: var(--s-2); font-size: clamp(3.5rem, 15vw, 6rem); line-height: .82; }
+.launcher .wordmark span em { font-size: .42em; padding: 6px calc(var(--s-4) + 14px) 4px var(--s-4); clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); letter-spacing: .06em; }
+
+/* Team-colour stripe: every franchise on the board, like a network's colour bar */
+.stripe { height: 4px; border-radius: 2px; margin-top: calc(-1 * var(--s-2)); opacity: .9; }
+
+/* Home: the 24 players roll past behind the launcher */
+.overlay.start { grid-template-rows: minmax(0,1fr) auto; padding-bottom: 0; overflow-x: hidden; }
+.wall { display: none; }
+.start .wall { display: grid; position: fixed; inset: -20% -10%; z-index: 0; align-content: center; gap: var(--s-3); transform: rotate(-8deg); pointer-events: none; }
+.start .wall::after { content: ""; position: fixed; inset: -50%; background: radial-gradient(closest-side, rgba(6,17,54,.94) 0%, rgba(6,17,54,.86) 45%, rgba(6,17,54,.55) 100%); }
+.wall-row { display: flex; gap: var(--s-3); width: max-content; animation: roll 120s linear infinite; }
+.wall-row:nth-child(even) { animation-direction: reverse; animation-duration: 150s; }
+.wall-row:nth-child(3n) { animation-duration: 100s; }
+@keyframes roll { to { transform: translateX(-50%); } }
+.wt { position: relative; width: 132px; aspect-ratio: 3 / 4; flex: none; border-radius: var(--r-md); overflow: hidden; background: var(--c); }
+.wt img { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 94%; object-fit: cover; object-position: 50% 100%; }
+.wt b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-call); font-weight: 900; font-size: 4rem; color: var(--t); }
+.wt.has-photo b { display: none; }
+.start .launcher { position: relative; z-index: 1; align-self: center; max-width: 500px; padding: var(--s-6) var(--s-5) var(--s-5); background: rgba(6,17,54,.88); border-radius: var(--r-lg); box-shadow: 0 24px 60px rgba(2,6,24,.6); }
+@media (max-width: 480px) { .start .launcher { padding: var(--s-5) var(--s-4) var(--s-4); } .wt { width: 96px; } .start .wall::after { background: rgba(6,17,54,.55); } }
+
+/* Ticker: the crawl along the bottom of the broadcast */
+.ticker { display: none; }
+.start .ticker { display: block; position: relative; z-index: 1; justify-self: stretch; margin-inline: calc(-1 * max(var(--s-4), env(safe-area-inset-left, 0px))) calc(-1 * max(var(--s-4), env(safe-area-inset-right, 0px))); margin-top: var(--s-5); overflow: hidden; background: var(--ground-deep); border-top: 2px solid var(--accent); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.tk-track { display: flex; width: max-content; animation: roll 60s linear infinite; }
+.tk-track span { display: inline-flex; align-items: center; gap: var(--s-4); padding: var(--s-3) var(--s-4) var(--s-3) 0; font-family: var(--font-call); font-weight: 800; font-size: var(--text-lg); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
+.tk-track span b { color: var(--ink); font-weight: 900; }
+.tk-track svg { width: 16px; height: 16px; flex: none; }
+
+/* Game: livelier graphics */
+.lower { background: linear-gradient(90deg, var(--panel) 50%, transparent 85%), repeating-linear-gradient(-60deg, rgba(255,255,255,.05) 0 2px, transparent 2px 11px), var(--panel); }
+.clock { background: repeating-linear-gradient(-60deg, rgba(255,255,255,.04) 0 2px, transparent 2px 9px), var(--panel); }
+.board-head h2 { display: flex; align-items: center; gap: var(--s-3); }
+.board-head h2::before { content: ""; width: 10px; height: .8em; background: var(--accent); clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); flex: none; }
+.lower-sec h3 { border-left: 4px solid var(--accent); padding-left: var(--s-2); }
+.card .front { transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.card:hover:not(.out) .front { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(2,6,24,.55); }
+.plate .headshot { transform-origin: 50% 100%; transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.card:hover:not(.out) .headshot { transform: scale(1.05); }
+.plate::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,.14), transparent 35%); }
+/* New game: the cards are dealt onto the floor */
+.board.deal .card { animation: deal 420ms var(--ease) both; animation-delay: calc(var(--i, 0) * 28ms); }
+@keyframes deal { from { opacity: 0; transform: translateY(18px) scale(.94); } }
+
 @media (prefers-reduced-motion: reduce) {
+  .wall-row, .tk-track { animation: none !important; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .spinner { animation: none; border-right-color: currentColor; opacity: .5; }
 }
@@ -449,12 +504,13 @@ details.facts[open] summary .icon { transform: rotate(45deg); }
 
 <div class="wrap" id="app" hidden>
   <header class="top">
-    <div class="wordmark"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#i-ball"/></svg><span>Who's That Baller?</span></div>
+    <div class="wordmark"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#i-ball"/></svg><span><em>Who's that</em> Baller?</span></div>
     <div class="top-r">
       <button class="btn ghost" id="helpBtn">How to play</button>
       <button class="btn" id="newGameBtn">New game</button>
     </div>
   </header>
+  <div class="stripe" id="stripe" aria-hidden="true"></div>
 
   <div class="broadcast" id="broadcast">
     <section class="stage" id="stage" aria-label="Scoreboard and live call">
@@ -527,8 +583,9 @@ details.facts[open] summary .icon { transform: rotate(45deg); }
 </div>
 
 <div class="overlay" id="pregame" hidden>
+  <div class="wall" id="wall" aria-hidden="true"></div>
   <div class="dialog launcher" role="dialog" aria-modal="true" aria-label="Start a game">
-    <div class="wordmark" id="pgMark"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#i-ball"/></svg><span>Who's That Baller?</span></div>
+    <div class="wordmark" id="pgMark"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#i-ball"/></svg><span><em>Who's that</em> Baller?</span></div>
     <p class="rule">Each side hides an NBA great. Ask yes/no questions, flip down who doesn't fit, and <b>name theirs first</b>. A wrong guess costs your turn.</p>
     <div class="play">
       <button class="playbtn primary" id="resumeBtn" hidden>Continue game<span class="sub" id="resumeSub"></span></button>
@@ -558,6 +615,7 @@ details.facts[open] summary .icon { transform: rotate(45deg); }
     </div>
     <button class="textbtn back" id="pgCancel" hidden>Back to the game</button>
   </div>
+  <div class="ticker" aria-hidden="true"><div class="tk-track" id="ticker"></div></div>
 </div>
 
 <div class="overlay" id="help" hidden>
@@ -1568,6 +1626,7 @@ details.facts[open] summary .icon { transform: rotate(45deg); }
     $('pregame').hidden = true;
     $('app').hidden = false; $('dock').hidden = false;
     newGame(setup);
+    dealBoard();
   }
 
   // ---------- Headshot load / fallback ----------
@@ -1575,7 +1634,7 @@ details.facts[open] summary .icon { transform: rotate(45deg); }
   document.addEventListener('error', e => {
     const img = e.target;
     if (!(img.classList && img.classList.contains('headshot'))) return;
-    const plate = img.closest('.plate'); if (plate) plate.classList.remove('has-photo');
+    const plate = img.closest('.plate, .wt'); if (plate) plate.classList.remove('has-photo');
     img.remove();
   }, true);
 
@@ -1660,6 +1719,24 @@ details.facts[open] summary .icon { transform: rotate(45deg); }
       PLAYERS.map(p => `<tr><td>${esc(p.name)}</td>${cols.map(([k]) => raw.has(k) ? `<td>${esc(p[k])}</td>` : `<td class="${p[k] ? 'y' : ''}">${p[k] ? 'Yes' : 'No'}</td>`).join('')}</tr>`).join('')
     }</tbody>`;
   })();
+
+  // ---------- Atmosphere: home wall, ticker, team stripe ----------
+  (function dressSet() {
+    const shuffled = () => PLAYERS.slice().sort(() => Math.random() - .5);
+    const tile = p => `<div class="wt${PHOTOS[p.id] ? ' has-photo' : ''}" style="--c:${p.c1};--t:${textOn(p)}"><b>${p.num}</b>${PHOTOS[p.id] ? `<img class="headshot" src="${esc(PHOTOS[p.id])}" alt="" decoding="async">` : ''}</div>`;
+    $('wall').innerHTML = [0, 1, 2, 3].map(() => { const r = shuffled().map(tile).join(''); return `<div class="wall-row">${r}${r}</div>`; }).join('');
+    const ball = '<svg viewBox="0 0 28 28"><use href="#i-ball"/></svg>';
+    const items = ['<b>24</b> NBA greats', 'Ask yes or no', 'Type your own questions', 'Pick your secret player', 'Talk mode for the couch', 'Flip down who doesn’t fit', '<b>Name theirs first</b>'];
+    const run = items.map(t => `<span>${t}${ball}</span>`).join('');
+    $('ticker').innerHTML = run + run;
+    const step = 100 / PLAYERS.length;
+    $('stripe').style.background = `linear-gradient(90deg, ${PLAYERS.map((p, i) => `${p.c1} ${(i * step).toFixed(2)}% ${((i + 1) * step).toFixed(2)}%`).join(', ')})`;
+  })();
+  function dealBoard() {
+    const b = $('board');
+    b.classList.remove('deal'); void b.offsetWidth; b.classList.add('deal');
+    clearTimeout(dealBoard.t); dealBoard.t = setTimeout(() => b.classList.remove('deal'), 1300);
+  }
 
   // Boot on the mode picker; the board appears only after a mode is chosen.
   openPregame(setup.mode);
