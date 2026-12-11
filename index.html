@@ -543,7 +543,23 @@ body::before { opacity: .045; }
 .turnbar.lock { background: var(--accent); color: var(--on-accent); box-shadow: none; }
 .turnbar.lock .tb-name { color: var(--on-accent); }
 
+/* ---------- Coach: a pop-up that says what to do next ---------- */
+.coach { position: fixed; z-index: 32; left: 50%; transform: translateX(-50%); bottom: calc(var(--s-3) + var(--dock-h) + var(--s-3) + env(safe-area-inset-bottom, 0px)); width: min(420px, calc(100% - 2 * var(--s-4))); display: grid; grid-template-columns: minmax(0,1fr) auto; gap: var(--s-1) var(--s-3); align-items: center; padding: var(--s-3) var(--s-4) var(--s-3) calc(var(--s-4) + 4px); background: var(--plate); color: var(--on-plate); border-radius: var(--r-md); box-shadow: 0 10px 28px rgba(2,6,24,.55); animation: coachin 260ms var(--ease); }
+.coach::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--accent); border-radius: var(--r-md) 0 0 var(--r-md); }
+.coach-step { grid-column: 1; font-family: var(--font-call); font-stretch: 112.5%; font-weight: 800; font-size: var(--text-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--on-plate-2); }
+.coach-text { grid-column: 1; margin: 0; font-weight: 700; font-size: var(--text-base); line-height: 1.3; }
+.coach-x { grid-column: 2; grid-row: 1 / span 2; align-self: center; border: 0; background: none; color: var(--on-plate-2); font-size: var(--text-xs); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px; padding: 0 var(--s-1); }
+.coach-x:hover { color: var(--on-plate); }
+.coach { pointer-events: none; } .coach-x { pointer-events: auto; }
+.coach-arrow { position: absolute; bottom: -8px; width: 16px; height: 8px; background: var(--plate); clip-path: polygon(0 0, 100% 0, 50% 100%); transform: translateX(-50%); }
+.coach-arrow[hidden] { display: none; }
+@keyframes coachin { from { opacity: 0; transform: translateX(-50%) translateY(10px); } }
+.coach-on { animation: coachpulse 1.3s var(--ease) infinite; }
+@keyframes coachpulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,201,40,.0); } 50% { box-shadow: 0 0 0 4px rgba(255,201,40,.9); } }
+.help .toggle { justify-self: start; }
+
 @media (prefers-reduced-motion: reduce) {
+  .coach-on { animation: none; box-shadow: 0 0 0 3px var(--accent); }
   .wall-row, .tk-track { animation: none !important; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .spinner { animation: none; border-right-color: currentColor; opacity: .5; }
@@ -686,6 +702,7 @@ body::before { opacity: .045; }
       <li>Think you know it? Press <b>Guess</b>, tap the card and lock it in. Right wins the game. <b>Wrong just costs your turn</b>: that card flips down and play goes on.</li>
       <li><b>Talk mode:</b> ask and answer out loud. The game keeps your board and secret player; flip your cards and tap <b>End turn</b> when you're done.</li>
     </ol>
+    <label class="toggle" for="tipsOn"><input type="checkbox" id="tipsOn"> Show pop-up tips that tell you what to do next</label>
     <div class="row"><button class="btn primary" id="helpClose">Got it</button></div>
   </div>
 </div>
@@ -708,6 +725,13 @@ body::before { opacity: .045; }
     <div class="row" id="ansBtns"><button class="btn primary" id="ansYes">Yes</button><button class="btn" id="ansNo">No</button></div>
     <button class="btn primary" id="ansBack" hidden>Hand it back</button>
   </div>
+</div>
+
+<div class="coach" id="coach" role="status" aria-live="polite" hidden>
+  <span class="coach-step" id="coachStep">Tip</span>
+  <p class="coach-text" id="coachText"></p>
+  <button class="coach-x" id="coachOff" aria-label="Turn off tips">Hide tips</button>
+  <span class="coach-arrow" id="coachArrow" aria-hidden="true"></span>
 </div>
 
 <div class="turnsplash" id="turnSplash" hidden aria-hidden="true"><span class="ts-inner" id="tsInner">Your turn</span></div>
@@ -1781,6 +1805,61 @@ body::before { opacity: .045; }
       PLAYERS.map(p => `<tr><td>${esc(p.name)}</td>${cols.map(([k]) => raw.has(k) ? `<td>${esc(p[k])}</td>` : `<td class="${p[k] ? 'y' : ''}">${p[k] ? 'Yes' : 'No'}</td>`).join('')}</tr>`).join('')
     }</tbody>`;
   })();
+
+  // ---------- Coach: pop-up tips that say what to do next ----------
+  let tipsOn = store.get('wtb-tips', true);
+  function coachTip() {
+    if (!G || !tipsOn) return null;
+    const blocking = ['pregame', 'help', 'handoff', 'answerDlg', 'tipoff', 'result'].some(id => !$(id).hidden);
+    if (blocking || !$('qmenu').hidden || G.phase === 'over' || G.phase === 'handoff') return null;
+    const me = cur(), them = opp();
+    if (me.cpu) return { step: 'CPU\u2019s turn', text: 'The CPU is asking a question about your player. Watch the answer at the top.' };
+    if (G.phase === 'busy') return null;
+    const theirName = them.cpu ? 'the CPU\u2019s' : `${them.name}\u2019s`;
+    if (G.phase === 'pick') return G.pickId
+      ? { step: 'Step 1 of 3', text: `Good pick. Press Lock in to keep ${byId[G.pickId].name.split(' ')[0]} as your secret player.`, el: 'askBtn' }
+      : { step: 'Step 1 of 3', text: 'Tap any card to choose your secret player. Your opponent tries to guess who it is.' };
+    if (G.guessing) return G.guessPick
+      ? { step: 'Guess', text: `Press Lock in guess. If ${byId[G.guessPick].name.split(' ').pop()} is wrong, you only lose your turn.`, el: 'askBtn' }
+      : { step: 'Guess', text: `Tap the card you think is ${theirName} player. Press Cancel to keep asking.` };
+    if (isTalk()) {
+      if (G.phase === 'their') return { step: 'Their turn', text: 'Answer their question out loud. When they\u2019re done, press Their turn is done.', el: 'endTurnBtn' };
+      return { step: 'Your turn', text: 'Ask a yes/no question out loud. Tap the cards that don\u2019t match their answer, then press End turn.', el: 'endTurnBtn' };
+    }
+    if (G.phase === 'flip') return $('autoFlip').checked
+      ? { step: 'Step 3 of 3', text: 'The players who don\u2019t match the answer were flipped down for you. Press End turn.', el: 'endTurnBtn' }
+      : { step: 'Step 3 of 3', text: 'Tap every card that doesn\u2019t match the answer to flip it down, then press End turn.', el: 'endTurnBtn' };
+    if (G.phase === 'ask') {
+      if (G.selected) return { step: 'Step 2 of 3', text: 'Now press Ask to get the answer.', el: 'askBtn' };
+      const left = PLAYERS.length - me.out.size;
+      if (left <= 3 && me.asked.size) return { step: 'Your turn', text: `Only ${left} left. Press Guess and tap the one you think it is, or ask another question.`, el: 'guessBtn' };
+      return { step: 'Step 2 of 3', text: `Tap here to choose a yes/no question about ${theirName} player.`, el: 'qbtn' };
+    }
+    return null;
+  }
+  let coachEl = null, coachKey = '';
+  function coach() {
+    const t = coachTip(), box = $('coach');
+    if (coachEl && (!t || coachEl.id !== t.el)) { coachEl.classList.remove('coach-on'); coachEl = null; }
+    if (!t) { box.hidden = true; coachKey = ''; return; }
+    const key = t.step + t.text;
+    if (key !== coachKey) { coachKey = key; $('coachStep').textContent = t.step; $('coachText').textContent = t.text; box.hidden = false; box.style.animation = 'none'; void box.offsetWidth; box.style.animation = ''; }
+    const el = t.el ? $(t.el) : null, arrow = $('coachArrow');
+    if (el && !el.hidden && el.offsetParent) {
+      el.classList.add('coach-on'); coachEl = el;
+      const r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+      arrow.hidden = false; arrow.style.left = Math.max(16, Math.min(b.width - 16, r.left + r.width / 2 - b.left)) + 'px';
+    } else arrow.hidden = true;
+  }
+  let coachQueued = false;
+  const queueCoach = () => { if (!coachQueued) { coachQueued = true; requestAnimationFrame(() => { coachQueued = false; coach(); }); } };
+  new MutationObserver(queueCoach).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden', 'disabled', 'class'] });
+  window.addEventListener('resize', queueCoach);
+  $('autoFlip').addEventListener('change', queueCoach);
+  const setTips = on => { tipsOn = on; store.set('wtb-tips', on); $('tipsOn').checked = on; queueCoach(); };
+  $('coachOff').addEventListener('click', () => setTips(false));
+  $('tipsOn').checked = tipsOn;
+  $('tipsOn').addEventListener('change', e => setTips(e.target.checked));
 
   // ---------- Atmosphere: home wall, ticker, team stripe ----------
   (function dressSet() {

@@ -147,6 +147,8 @@ One family, Archivo (variable, width 62–125%, weight 400–900), at two widths
 
 **One job per screen.** While players pick, only the yellow instruction banner and the cards show. During play the turn banner is the single place that says whose turn it is and what to do next. The live call appears only once a question has been asked, and the CPU board folds into one row with a Show button. The score bug shows each side's name and players left, nothing else. Auto-flip is on by default.
 
+**Coach tips.** A white pop-up with a yellow edge sits just above the dock and says the next step in one sentence ("Step 2 of 3: Tap here to choose a yes/no question"). Its arrow points at the button to press, and that button pulses with a yellow ring. Taps pass through the pop-up to the cards. Tips hide while a dialog or the question menu is open, turn off with "Hide tips", and turn back on in How to play.
+
 The board is the work surface and fills the width below the broadcast block. Desktop: the stage (score bug and live call) sits beside a 336px CPU board. Below 860px the stage pins to the top of the screen while the board scrolls under it, and the CPU board collapses behind a Show toggle. The board runs 6 columns, 4 below 1000px and 3 below 480px. The page reserves bottom space equal to the dock so no card hides beneath it. Spacing steps on a 4px base: 4–8 inside a group, 12–24 between groups, 32+ between sections.
 
 ## Elevation & Depth
